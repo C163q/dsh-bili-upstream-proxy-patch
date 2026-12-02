@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Recreate the Host-owned bili relay when a market restart carries its attach address into the replacement Host.
+- Declare compatibility with billion-context 0.1.218 alongside 0.1.216.
+
 ## 0.1.0
 
 - Support billion-context model routing through the proxy environment inherited by a DSH Web profile.

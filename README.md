@@ -4,15 +4,17 @@ Run `dsh web` with the usual shell proxy settings. This Host plugin starts the p
 
 ## Install in a Web profile
 
-Tested on Linux with DeepSeek Harness `0.2.3-alpha.2` and billion-context `0.1.216`. Install billion-context in the profile first. From this repository, pack and install the patch after it.
+Tested on Linux with DeepSeek Harness `0.2.3-alpha.2` and billion-context versions `0.1.216` and `0.1.218`. Install billion-context in the profile first. From this repository, pack and install the patch after it.
 
 ```sh
 # Run this first only if the profile does not yet have billion-context.
-dsh plugin --profile web add billion-context@0.1.216
+dsh plugin --profile web add billion-context@0.1.218
 
 npm pack
-dsh plugin --profile web add "$PWD/dsh-bili-upstream-proxy-patch-0.1.0.tgz"
+dsh plugin --profile web add "$PWD/dsh-bili-upstream-proxy-patch-0.1.1.tgz"
 ```
+
+When upgrading from patch 0.1.0 after a market restart, stop the old Web Host and launch `dsh web` once from a fresh terminal. Version 0.1.0 published its attach address without ownership metadata. Subsequent market restarts under 0.1.1 start a fresh managed relay. Reload the Web page to pick up the new settings URL.
 
 ## Use the shell's proxy
 

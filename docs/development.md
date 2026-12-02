@@ -10,7 +10,7 @@ Bili owns upstream proxy selection. The patch does not parse the user's config o
 
 ## Process ownership
 
-The patch owns one child per active patch instance. Bili receives the parent Host PID for its watchdog. Disposal withdraws readiness, restores the prior attach variable if still owned, terminates the child and waits for exit. An unexpected child exit withdraws readiness and reports the failure. Restart the profile to create a fresh child. Explicit external attach targets, the native kill switches and launcher-managed provider rewrites keep their original ownership.
+The patch owns one child per active patch instance. It publishes the Host PID and relay origin in `DSH_BILI_MANAGED_ATTACH` alongside the attach address. The market restart helper copies the Host environment before shutdown. On the next boot the patch clears the inherited address if it matches that marker and the owner PID differs. A separately supplied external address stays in effect. Bili receives the parent Host PID for its watchdog. Disposal withdraws readiness, restores the prior attach variable if still owned, terminates the child and waits for exit. An unexpected child exit withdraws readiness and reports the failure. Restart the profile to create a fresh child. Explicit external attach targets, the native kill switches and launcher-managed provider rewrites keep their original ownership.
 
 If you manually deactivate the native bili entry, deactivate the companion entry as well. The latter owns the process independently of the model tools. An already-running standalone bili can be selected using the native attach option before starting DSH.
 

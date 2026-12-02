@@ -29,3 +29,21 @@ for (const [key, value] of Object.entries(external)) {
     assert.equal(process.env[key], value)
   })
 }
+
+test('a user-selected external target takes precedence over an inherited marker', async () => {
+  const env = process.env
+  const oldTarget = env.BILLION_CONTEXT_ATTACH
+  const oldMarker = env.DSH_BILI_MANAGED_ATTACH
+  try {
+    env.BILLION_CONTEXT_ATTACH = 'http://127.0.0.1:19752'
+    env.DSH_BILI_MANAGED_ATTACH = '0 http://127.0.0.1:36399'
+    await apply({ provide() {} })
+    assert.equal(env.BILLION_CONTEXT_ATTACH, 'http://127.0.0.1:19752')
+    assert.equal(env.DSH_BILI_MANAGED_ATTACH, undefined)
+  } finally {
+    if (oldTarget === undefined) delete env.BILLION_CONTEXT_ATTACH
+    else env.BILLION_CONTEXT_ATTACH = oldTarget
+    if (oldMarker === undefined) delete env.DSH_BILI_MANAGED_ATTACH
+    else env.DSH_BILI_MANAGED_ATTACH = oldMarker
+  }
+})

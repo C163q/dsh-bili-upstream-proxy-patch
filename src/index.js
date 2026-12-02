@@ -11,7 +11,19 @@ function usesNativeSpawn(env) {
     && !env.BILLION_CONTEXT_ATTACH?.trim() && !env.BILLION_CONTEXT_PROXY?.trim()
 }
 
+// dshmarket copies process.env to its helper before the old Host disposes.
+// Only discard an address published by another Host running this patch.
+function clearInheritedTarget(env) {
+  const marker = env.DSH_BILI_MANAGED_ATTACH
+  if (!marker) return
+  const [owner, origin] = marker.split(' ')
+  if (owner === String(process.pid)) return
+  if (env.BILLION_CONTEXT_ATTACH === origin) delete env.BILLION_CONTEXT_ATTACH
+  delete env.DSH_BILI_MANAGED_ATTACH
+}
+
 export async function apply(ctx) {
+  clearInheritedTarget(process.env)
   if (!usesNativeSpawn(process.env)) {
     ctx.provide('biliUpstreamProxyReady', {})
     return
@@ -23,7 +35,9 @@ export async function apply(ctx) {
   await ctx.effect(async () => {
     const relay = await startRelay(cli)
     const previous = process.env.BILLION_CONTEXT_ATTACH
+    const marker = process.pid + ' ' + relay.origin
     function restoreTarget() {
+      if (process.env.DSH_BILI_MANAGED_ATTACH === marker) delete process.env.DSH_BILI_MANAGED_ATTACH
       if (process.env.BILLION_CONTEXT_ATTACH !== relay.origin) return
       if (previous === undefined) delete process.env.BILLION_CONTEXT_ATTACH
       else process.env.BILLION_CONTEXT_ATTACH = previous
@@ -31,6 +45,7 @@ export async function apply(ctx) {
 
     let withdraw
     try {
+      process.env.DSH_BILI_MANAGED_ATTACH = marker
       process.env.BILLION_CONTEXT_ATTACH = relay.origin
       withdraw = ctx.provide('biliUpstreamProxyReady', {})
     } catch (error) {

@@ -1,6 +1,6 @@
 {
   "name": "dsh-bili-upstream-proxy-patch",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Preserve the DSH launch proxy environment for billion-context model requests.",
   "type": "module",
   "license": "MIT",
@@ -10,6 +10,6 @@
   "keywords": ["dsh-plugin", "deepseek-harness", "billion-context", "proxy"],
   "dsh": { "manifestVersion": 1, "bundle": { "patch": "./cordis.patch.yml" } },
   "engines": { "node": "^22.19.0 || >=24", "dsh": "0.2.3-alpha.2" },
-  "peerDependencies": { "billion-context": "0.1.216" },
+  "peerDependencies": { "billion-context": "0.1.216 || 0.1.218" },
   "scripts": { "test": "node --test test/*.test.js", "check": "node --check src/index.js && node --check src/relay.js" }
 }
