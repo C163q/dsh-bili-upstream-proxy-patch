@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Preserve the DSH launch proxy environment for billion-context model requests.",
   "type": "module",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "main": "./src/index.js",
   "exports": { ".": "./src/index.js", "./package.json": "./package.json" },
   "files": ["src", "cordis.patch.yml", "README.md", "docs", "LICENSE", "CHANGELOG.md"],
