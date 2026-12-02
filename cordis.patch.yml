@@ -1,0 +1,7 @@
+- insert:
+    - id: bili-upstream-proxy-patch
+      name: dsh-bili-upstream-proxy-patch
+
+# The loader merges row injection with the native module's own service list.
+- id: bili-native
+  inject: [biliUpstreamProxyReady]
