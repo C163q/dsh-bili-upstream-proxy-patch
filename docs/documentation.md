@@ -1,75 +1,74 @@
 # Writing and maintaining documentation
 
-This policy applies to Markdown documents maintained in this repository. Write shared documentation and comments in code examples in English.
+This policy covers Markdown documents maintained in this repository. Write shared documentation and code-example comments in English.
 
 ## Audience and scope
 
 | Document | Reader | What to cover |
 | --- | --- | --- |
-| Root README | People using the project | Explain what the project does, what it requires, and how to install and use it. For a library, include public API usage. Put development, architecture, testing, and contribution details in the developer guide. |
-| Maintained developer documentation | Developers, including newcomers | Introduce project-specific concepts, define the scope, and show where to start a development or maintenance task. |
-| Task records | Developers working on a particular task or baseline | Assume familiarity with the project. Record the objective, applicable baseline, conclusions, and evidence for acting on them. |
-
-Choose detail according to the reader's task. Help users make decisions by describing observable behavior, its consequences, and examples where needed. Link to the relevant development record for implementation details and verification evidence.
+| Root `README.md` | People using the project | What the project does, current capabilities, prerequisites, installation, and usage. For a library, include public API usage. Put source development, internal architecture, testing, and contribution workflows in developer docs. |
+| Other maintained docs | Developers, including newcomers | Scope, project-specific concepts, and where to start a development or maintenance task. |
+| Dated task records | Developers working on that task | Assume familiarity with the project. Record the goal, the version or commit involved, final decisions, and verification results. |
 
 ## Language and examples
 
-- Preserve official project and upstream names, API names, identifiers, commands, and paths. Define necessary terms and abbreviations on first use and use them consistently in user-facing explanations.
-- State what happens, under what conditions, and with what result. Remove repetition and background that does not affect the reader's decision.
-- Describe limitations and failure conditions when they affect use. Ground corrections in an actual question, observed misuse, or documented incident.
-- Distinguish verified behavior, implemented capabilities, accepted requirements, proposals, and open questions.
-- Give prerequisites for installation, build, startup, and API examples. Check examples against the implementation and their execution results. Identify any part that still needs verification.
+- Use plain, concrete technical English. State the subject, conditions, and result directly rather than wrapping ordinary ideas in vague jargon or corporate phrasing (for example, write "current version", "interface rules", or "quick check" directly).
+- Preserve official project and upstream names, API names, identifiers, commands, and paths. Define necessary terms and abbreviations on first use and use them consistently.
+- Cut repetition and filler. State real limitations and failure conditions directly. Avoid speculative "do not confuse X with Y" disclaimers unless readers have actually run into that confusion.
+- Clearly separate implemented behavior, planned requirements, and open proposals. State prerequisites for install, build, run, and API examples, and check them against actual code; mark anything untested rather than guessing.
 
 ## Maintenance and dates
 
-A **maintained document** describes current behavior or requirements. Update it when the relevant code, resources, or decisions change. Use an undated name such as `development.md`.
+| Type | How it is maintained | Date in path |
+| --- | --- | --- |
+| Maintained document | Updated as code, resources, or settled rules change | Undated, such as `development.md` |
+| Task record | Tied to a specific task or point-in-time code state; not updated with later changes | `YYYY-MM-DD` in the filename or task directory |
 
-A **task record** describes a specific task, phase, or baseline. Research notes, specifications, plans, reviews, audits, verification records, and temporary issue reports belong here. Use `YYYY-MM-DD-<topic>.md` or a dated task directory with descriptive filenames, such as `docs/tasks/2026-10-24-example/progress.md`. Include the dated path when citing or delivering the record.
-
-The date identifies the task or the creation of the record. Keep it stable through ordinary revisions and use the topic to distinguish tasks from the same day. A document with neither a dated filename nor a dated task directory carries an ongoing maintenance commitment. A specification or plan governs implementation while its task is active. Once the task ends, put guidance for current users and developers in the maintained documentation.
+- Name standalone task records `YYYY-MM-DD-<topic>.md`. Multiple files for one task can live in a dated directory with fixed filenames, such as `docs/tasks/2026-10-24-example/progress.md`; keep the dated path when linking or referencing them.
+- Research notes, specs, plans, reviews, and issue notes are task records. The date marks when the task or record started—do not rename it on ordinary edits. Use the topic to distinguish same-day records.
+- Specs and plans guide work while their task is active. Once the task finishes, move settled behavior and rules into maintained docs.
 
 ## Organizing information
 
-Give each rule or interface contract one authoritative definition. Elsewhere, summarize the part a reader needs and link to that definition.
+- Keep one complete definition for each rule or interface expectation. Elsewhere, write only the brief context the reader needs and link to it.
+- Match the home to the kind of information: keep derivable facts such as fields and defaults in types, config, or generated reference docs; keep local implementation details in code and brief comments; put cross-module rules, workflows, and design trade-offs in docs.
+- Developer docs should point responsibilities and workflows to the real code entry points so readers can find and modify the implementation.
+- Create directories and docs as needed. Link new docs from the relevant index using relative paths, and update links when moving or merging content.
 
-- Keep fields and defaults in types, configuration, or generated reference material where practical. Keep local implementation details in code and necessary comments.
-- Document cross-module contracts, workflows, and decisions where readers use them. Connect responsibilities and procedures to the code entry points a developer needs to inspect or change.
-- Create directories and documents as the content requires. Add maintained documents to the documentation index, use relative links within the repository, and update incoming references when moving or merging content.
-
-Check affected links, paths, examples, and implementation claims before delivery. Report what was verified and what remains open. If a statement repeatedly goes stale, check whether it duplicates another source or could be generated from authoritative data.
+After editing docs, check affected paths, links, examples, and the matching implementation. If a section repeatedly goes stale, check whether it is duplicated across files or better generated from code or config.
 
 ## Resolving discrepancies
 
-When maintained documentation disagrees with code or project resources:
+When a maintained doc disagrees with code or project resources, check the current state first:
 
-1. Check the applicable scope, resources, and tests. Identify the observed behavior and the exact claim it conflicts with.
-2. Update descriptions to match verified behavior, including the result of any fix. Preserve accepted requirements and identify implementation gaps. Mark unresolved claims for verification.
-3. Write an issue report if the intended behavior is uncertain or the implementation appears faulty. For a resolved issue, record the discrepancy, fix, and verification result.
-4. Tell the user what differed, what changed, and what remains unresolved. Include the report path when one exists.
-
-By default, keep temporary reports in the Git-ignored path `.tmp/YYYY-MM-DD-<topic>-report.md`. Record the affected documents, code, resources, and baseline. Include the original claim or requirement, the observed behavior, the evidence and likely impact, any open questions, the changes made, and the verification result. Carry issues that require follow-up across tasks into the relevant specification or plan.
+1. Inspect the relevant code, resources, and tests to see how actual behavior differs from the doc.
+2. If the code is right, update the doc to match; if you fix the code, update the doc to match the fix. If the conflict is with an accepted requirement, keep the requirement and note the current gap—do not document a bug as intended behavior.
+3. If it is unclear which side is right or the fix is out of scope, mark it as unconfirmed and tell the user what differs and what it affects. Only write a separate follow-up note (in the relevant task doc or a Git-ignored report such as `.tmp/YYYY-MM-DD-<topic>-report.md`) when the issue is large enough to track later.
 
 ## Using historical records
 
-During research and planning, consult older task records for context or evidence and check their conclusions against current code, resources, and maintained documentation. During implementation, use task records relevant to the current requirements and historical records they explicitly cite. Consult maintained documentation and source code as the task requires.
-
-The current specification and plan should contain the decisions needed for implementation or cite the relevant evidence. If a new question requires a wider historical search, identify the question, investigate it, and update the basis for the current work before continuing.
+- During research, onboarding, and planning, consult older task records for background as needed, but verify their conclusions against current code, resources, and maintained docs.
+- During implementation, read only the task records for the current task and any older records they explicitly link, so stale proposals do not pull the work off course.
+- Consult maintained docs and source code whenever the task requires them.
+- The active spec and plan should include all final decisions needed for implementation, or link directly to the required references.
+- If a new question mid-implementation requires checking older records outside this scope, verify the current code for that question and update the active plan before continuing.
 
 ## Revising content
 
-Write each document so its reader can understand its scope, conclusions, required actions, and rationale without access to an earlier conversation.
+Write for a reader who has the repository, not the earlier conversation.
 
-- Organize maintained guidance around current behavior, requirements, and open questions. Revise the decision and the affected steps together. For example, once a value is settled, write “Set X to m.” Remove the discussion of who proposed earlier values.
-- Keep the rationale, constraints, trade-offs, and consequences that still affect implementation or maintenance next to the decision they qualify.
-- Organize reviews, audits, and issue reports around findings, reproduction conditions, the baseline, discrepancies, and verification evidence. Cite dated records for historical results.
-- For each proposal, identify what it entails, its dependencies and limitations, and the decisions still needed.
+- Organize maintained docs around current behavior, requirements, and open questions. When revising a doc, spec, or plan, update it directly to the final state and drop discussion history, who suggested what, and edit play-by-play. For example, replace "X was originally planned as n; the user changed it to m" with "Set X to m."
+- Keep constraints, trade-offs, and reasons that still matter for future work right next to the rules they explain.
+- Organize reviews, investigations, and verification records around findings: reproduction conditions, the version or commit tested, issues found, and results.
+- For each proposal, state what it covers, its dependencies and limits, and what remains undecided.
 
 ## Progress records
 
-Start any document that tracks implementation progress with a short status summary. This applies to checklists, task tables, plans, `progress.md` files, and Git-ignored work records.
+Start any document that tracks implementation progress—including plans, `progress.md` files, and local temporary progress notes—with a short status summary.
 
-Include the overall status, completed and remaining scope, current step, and blockers. When the task count is known, give both the completed count and the total. For example:
+Include the current status, what is done and what remains, the step in progress, and any blockers. When the task count is known, give both the completed count and total, for example:
 
-> Four of six tasks are complete. Archive validation is in progress. Error reporting and final verification remain. There are no blockers.
+> Status: in progress. 4 of 6 tasks done; working on archive validation, with error feedback and final checks remaining. No blockers.
 
-Update the summary and the detailed entries together when work changes state, pauses, is handed over, or ends. At closure, identify completed and cancelled work and give the scope and destination of any outstanding follow-up.
+- Update the summary and detailed items together when status changes, on handoff, or when work ends.
+- At closure, state whether the work finished, was cancelled, or left follow-ups; for any leftovers, note their scope and where they are tracked.
