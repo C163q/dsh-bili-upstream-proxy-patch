@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Support DSH 0.2.3-alpha.2 through alpha.4 and billion-context 0.1.216 through 0.1.219, including intermediate releases.
+
 ## 0.1.1
 
 - Recreate the Host-owned bili relay when a market restart carries its attach address into the replacement Host.

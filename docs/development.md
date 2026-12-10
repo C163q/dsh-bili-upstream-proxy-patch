@@ -27,4 +27,9 @@ python3 scripts/verify-profile.py --bili "$HOME/.dsh/profiles/web/node_modules/b
 
 The Linux integration script needs Python 3, npm, a working DSH CLI with pnpm, the tested bili package and permission to bind loopback TCP ports. Pass `--dsh /path/to/dsh` to select a launcher. It builds a tarball, installs it in a temporary Web profile and sends session prompts to a model server bound to a second loopback address. Dummy credentials and local CONNECT proxies exercise routing. The checks cover environment and manual proxy selection, direct routing, bypass, a single relay per boot and child cleanup. Runtime data and model configuration for these checks live in temporary directories.
 
-Before widening the supported versions, verify the bundle's native row ID, the CLI binary export, the health PID, the native attach option, and process cleanup with the target release.
+## Updating compatibility ranges
+
+Declare continuous ranges in `package.json` when the releases between working endpoints preserve the interfaces below. Exercise the new endpoint with the packed plugin in a disposable Web profile. Record which DSH and bili combinations ran and which intermediate releases are covered by inference.
+
+- On the DSH side, check how the profile resolves bundle packages, supplies `profileContext.dir`, and combines row injection with the native module's dependencies. The native row must wait for the patch's readiness service.
+- On the bili side, check the `bili-native` row, the `bin.bili` executable, strict loopback port binding, the health response PID, and native attachment through `BILLION_CONTEXT_ATTACH`. Confirm that model routing still uses the inherited environment in auto mode and the relay exits with the Host.
