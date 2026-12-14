@@ -9,4 +9,9 @@
 
 For the source checkout maintenance workflow, start at the repository root in `AGENTS.md`. Machine-specific checkout paths and test commands belong in the Git-ignored `docs/local/environment.md`.
 
-Verification records cover the [initial Web profile](verification/2026-12-02-web-profile.md), [market restart with bili 0.1.218](verification/2026-12-02-market-restart.md), and [compatibility through DSH alpha.4 and bili 0.1.219](verification/2026-12-10-compatibility.md).
+## Verification records
+
+- [DSH 0.3.0-rc.2 with bili 0.1.219](verification/2026-12-14-dsh-rc2.md)
+- [DSH 0.2.3-alpha.4 with bili 0.1.219](verification/2026-12-10-compatibility.md)
+- [Market restart with bili 0.1.218](verification/2026-12-02-market-restart.md)
+- [Initial Web profile](verification/2026-12-02-web-profile.md)
