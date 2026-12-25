@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Support DSH through 0.4.0-alpha.1, including 0.3.0-rc.3 through 0.3.0-rc.5.
+
 ## 0.1.3
 
 - Extend the DSH compatibility range through 0.3.0-rc.2 so the plugin passes installation and startup checks on the 0.3.0 prereleases.
